@@ -16,12 +16,18 @@ const LogoButton = styled.button.withConfig({
   text-align: center;
   cursor: pointer;
 
-  margin-top: 10px;
-  height: 59px;
+  margin: 10px 12px 4px;
+  height: auto;
+  padding: 6px 4px;
+
+  /* 95itch: logo sits in a sunken frame */
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf, inset 2px 2px #000000;
 
   img {
-    width: 110px;
-    margin: 10px 0;
+    width: 120px;
+    margin: 6px 0;
     /* 95itch: the white logo needs to read on a gray background */
     filter: invert(1);
   }

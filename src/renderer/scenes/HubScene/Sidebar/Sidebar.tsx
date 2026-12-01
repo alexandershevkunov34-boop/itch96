@@ -85,7 +85,7 @@ const SidebarLink = ({ url, icon, label, indicator }: SidebarLinkProps) => {
     <SidebarSection>
       <a href={url} className={classNames({ active })}>
         {win95IconForName[icon] ? (
-          <Win95Icon name={win95IconForName[icon]} />
+          <Win95Icon name={win95IconForName[icon]} size={32} />
         ) : (
           <Icon icon={icon} />
         )}{" "}

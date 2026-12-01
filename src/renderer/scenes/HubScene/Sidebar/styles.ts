@@ -12,7 +12,10 @@ export const SidebarSection = styled.div`
 
   a {
     text-decoration: none;
-    font-size: 16px;
+    font-size: 19px;
+    padding: 5px 10px 5px 6px;
+    margin-left: -6px;
+    min-width: 190px;
     color: ${(props) => props.theme.secondaryText};
     &:hover {
       color: ${(props) => props.theme.secondaryTextHover};
@@ -21,8 +24,9 @@ export const SidebarSection = styled.div`
     &.active {
       color: ${(props) => props.theme.baseText};
       font-weight: 400;
-      outline: 1px dotted #000000;
-      outline-offset: 1px;
+      /* sunken Win95 selection box */
+      box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+        inset -2px -2px #dfdfdf, inset 2px 2px #000000;
     }
 
     display: flex;

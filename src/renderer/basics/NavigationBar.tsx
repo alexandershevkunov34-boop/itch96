@@ -42,7 +42,7 @@ const browserAddressStyle = css`
   height: 100%;
   line-height: ${controlHeight - 4}px;
   border-radius: 0;
-  font-size: 14px;
+  font-size: 16px;
   padding: 0;
   padding-left: 6px;
   padding-right: 6px;
@@ -67,15 +67,15 @@ const ToolButtonStyled = styled.button`
   justify-content: center;
   gap: 1px;
   flex-shrink: 0;
-  width: 60px;
-  height: 46px;
+  width: 72px;
+  height: 56px;
   padding: 2px;
   margin: 0;
   background: transparent;
   border: 0;
   color: #000000;
   font: inherit;
-  font-size: 13px;
+  font-size: 15px;
   cursor: default;
 
   &:hover:not(:disabled) {
@@ -96,6 +96,45 @@ const ToolButtonStyled = styled.button`
     }
   }
 `;
+
+const DropArrowStyled = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 56px;
+  margin: 0 4px 0 -4px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: default;
+
+  &:hover:not(:disabled) {
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #ffffff;
+  }
+  &:disabled {
+    opacity: 0.4;
+  }
+  &:focus {
+    outline: none;
+  }
+`;
+
+// small black triangle that opens the history list, like in the classics
+const DropArrow = ({
+  disabled,
+  onClick,
+}: {
+  disabled?: boolean;
+  onClick: React.MouseEventHandler<HTMLButtonElement>;
+}) => (
+  <DropArrowStyled type="button" disabled={disabled} onClick={onClick}>
+    <svg width="7" height="4" viewBox="0 0 7 4" shapeRendering="crispEdges">
+      <path d="M0 0h7L3.5 4z" fill="#000" />
+    </svg>
+  </DropArrowStyled>
+);
 
 interface ToolButtonProps {
   icon: "back" | "forward" | "refresh" | "stop";
@@ -118,7 +157,7 @@ const ToolButton = ({
     onClick={onClick}
     onContextMenu={onContextMenu}
   >
-    <Win95Icon name={icon} size={24} />
+    <Win95Icon name={icon} size={32} />
     <span>{T([label])}</span>
   </ToolButtonStyled>
 );
@@ -316,6 +355,7 @@ const NavigationBar = ({ loading, showAddressBar }: Props) => {
         onClick={() => dispatchTabGoBack({ tab, dispatch })}
         onContextMenu={showBackHistory}
       />
+      <DropArrow disabled={!canGoBack} onClick={showBackHistory} />
       <ToolButton
         icon="forward"
         label="95itch.nav.forward"
@@ -323,6 +363,7 @@ const NavigationBar = ({ loading, showAddressBar }: Props) => {
         onClick={() => dispatchTabGoForward({ tab, dispatch })}
         onContextMenu={showForwardHistory}
       />
+      <DropArrow disabled={!canGoForward} onClick={showForwardHistory} />
       {showAddressBar ? <AddressBar loading={loading} /> : null}
     </NavigationBarDiv>
   );

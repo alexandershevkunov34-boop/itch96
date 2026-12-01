@@ -54,9 +54,9 @@ const TitleBarWrapper = styled.div`
 const TitleRow = styled.div`
   display: flex;
   align-items: center;
-  height: 28px;
-  margin: 2px;
-  padding: 0 2px 0 3px;
+  height: 36px;
+  margin: 3px;
+  padding: 0 3px 0 5px;
   background: linear-gradient(to right, #404040, #808080);
 `;
 
@@ -65,14 +65,14 @@ const TitleDiv = styled.div`
 
   color: #ffffff;
   font-weight: bold;
-  font-size: 15px;
-  letter-spacing: 0.2px;
+  font-size: 19px;
+  letter-spacing: 0.3px;
 `;
 
 const TitleIcon = styled.img`
-  width: 16px;
-  height: 16px;
-  margin-right: 4px;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
   flex-shrink: 0;
   image-rendering: pixelated;
 `;
@@ -85,8 +85,8 @@ const CaptionButtons = styled.div`
 
 const CaptionButton = styled.button`
   ${styles.win95Raised};
-  width: 22px;
-  height: 20px;
+  width: 32px;
+  height: 28px;
   padding: 0;
   margin: 0;
   display: flex;
@@ -106,15 +106,15 @@ const CaptionButton = styled.button`
   }
 
   &.close {
-    margin-left: 2px;
+    margin-left: 3px;
   }
 `;
 
 const MenuRow = styled.div`
   display: flex;
   align-items: center;
-  height: 24px;
-  padding: 0 2px;
+  height: 48px;
+  padding: 0 4px;
   border-bottom: 1px solid #808080;
   box-shadow: 0 1px #ffffff;
   margin-bottom: 2px;
@@ -179,12 +179,12 @@ const TitleBar = ({ tab }: Props) => {
         </DraggableDiv>
         <CaptionButtons>
           <CaptionButton onClick={control("minimize")} title="Minimize">
-            <svg width="8" height="8" viewBox="0 0 8 8" shapeRendering="crispEdges">
+            <svg width="12" height="12" viewBox="0 0 8 8" shapeRendering="crispEdges">
               <rect x="0" y="6" width="6" height="2" fill="#000" />
             </svg>
           </CaptionButton>
           <CaptionButton onClick={control("toggleMaximize")} title="Maximize">
-            <svg width="9" height="9" viewBox="0 0 9 9" shapeRendering="crispEdges">
+            <svg width="13" height="13" viewBox="0 0 9 9" shapeRendering="crispEdges">
               <path d="M0 0h9v9H0zM1 2h7v6H1z" fill="#000" fillRule="evenodd" />
             </svg>
           </CaptionButton>
@@ -193,7 +193,7 @@ const TitleBar = ({ tab }: Props) => {
             onClick={control("close")}
             title="Close"
           >
-            <svg width="8" height="7" viewBox="0 0 8 7" shapeRendering="crispEdges">
+            <svg width="14" height="12" viewBox="0 0 8 7" shapeRendering="crispEdges">
               <path
                 d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z"
                 fill="#000"

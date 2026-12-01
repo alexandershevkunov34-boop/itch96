@@ -80,8 +80,8 @@ async function createRootWindow(store: Store) {
   const bounds = {
     x: -1,
     y: -1,
-    width: 1250,
-    height: 720,
+    width: 1150,
+    height: 680,
     ...userBounds,
   };
   const { width, height } = bounds;

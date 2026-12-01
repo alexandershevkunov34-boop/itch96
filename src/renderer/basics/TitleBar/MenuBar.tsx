@@ -18,9 +18,9 @@ const MenuButton = styled.button`
   background: transparent;
   border: 0;
   margin: 0;
-  padding: 2px 8px;
+  padding: 4px 12px;
   font: inherit;
-  font-size: 14px;
+  font-size: 18px;
   color: #000000;
   cursor: default;
 
