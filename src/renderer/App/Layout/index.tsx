@@ -21,8 +21,9 @@ const LayoutContainer = styled.div`
   right: 0;
   bottom: 0;
 
+  /* thin light/gray bevel, no black edge */
   &:not(.maximized) {
-    ${styles.win95Raised};
+    box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #808080;
   }
 
   &,

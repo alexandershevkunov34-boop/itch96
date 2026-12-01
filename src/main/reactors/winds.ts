@@ -597,6 +597,8 @@ function commonBrowserWindowOpts(
     // 95itch: fully custom Win95 title bar with its own min/max/close
     // buttons (see renderer/basics/TitleBar), so no native frame/overlay.
     frame: false,
+    // Win95 windows have square corners (Windows 11 rounds frameless ones)
+    roundedCorners: false,
     webPreferences: {
       webSecurity: true,
       nodeIntegration: false,
