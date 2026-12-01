@@ -17,13 +17,14 @@ const ButtonStyled = styled.button`
   font-weight: bold;
   padding: 4px 10px;
 
-  border: 1px solid;
-  ${styles.squircle("16px")};
+  border: 0;
+  border-radius: 0;
 
   ${styles.secondaryButtonSurface};
 
-  box-shadow: 0 1px 3px ${(props) => props.theme.inputBoxShadow};
-  text-shadow: 0px 1px rgba(0, 0, 0, 0.4);
+  /* 95itch: raised Win95 button */
+  box-shadow: inset -1px -1px #000000, inset 1px 1px #ffffff,
+    inset -2px -2px #808080, inset 2px 2px #dfdfdf;
 
   min-height: 38px;
   min-width: 7em;
@@ -33,22 +34,15 @@ const ButtonStyled = styled.button`
   }
 
   &:active:not(:disabled) {
-    transform: translateY(1px);
+    box-shadow: inset -1px -1px #ffffff, inset 1px 1px #000000,
+      inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+    padding: 5px 9px 3px 11px;
   }
 
   &.primary {
-    color: ${(props) => props.theme.baseText};
-    background-image: linear-gradient(
-      10deg,
-      hsla(355, 50%, 32%, 1),
-      hsla(355, 50%, 48%, 1)
-    );
-    border-color: hsla(355, 40%, 52%, 1);
-
-    &:hover:not(:disabled) {
-      box-shadow: 0 0 8px ${(props) => props.theme.inputBoxShadow};
-      border-color: hsla(355, 45%, 62%, 1);
-    }
+    color: #000000;
+    outline: 1px solid #000000;
+    outline-offset: -1px;
   }
 
   &.fat {
@@ -67,7 +61,8 @@ const ButtonStyled = styled.button`
   }
 
   &:disabled {
-    opacity: 0.2;
+    color: #808080;
+    text-shadow: 1px 1px #ffffff;
     cursor: not-allowed;
   }
 

@@ -292,25 +292,23 @@ export const squircle = (radius: string = "12px") => css`
 
 export const heavyInput = css`
   font-size: ${(props) => props.theme.fontSizes.baseText};
-  padding: 12px 10px 9px 10px;
+  padding: 8px 8px 6px 8px;
   margin: 8px 4px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  ${squircle("12px")};
+  border: 0;
+  border-radius: 0;
 
-  background-color: rgba(0, 0, 0, 0.4);
-  color: ${(props) => props.theme.inputText};
-
-  text-shadow: 0 0 2px ${(props) => props.theme.inputTextShadow};
-  transition: all 0.4s;
+  /* 95itch: sunken Win95 text field */
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf, inset 2px 2px #000000;
 
   &::-webkit-input-placeholder {
-    text-shadow: 0 0 2px transparent;
     color: ${(props) => props.theme.inputPlaceholder};
   }
 
   &:focus {
     outline: 0;
-    border-color: rgba(255, 255, 255, 0.4);
   }
 `;
 
@@ -432,14 +430,13 @@ export const windowBorder = css`
 // shared by the secondary <Button> and the quick actions in ManageCave, so
 // the two don't drift apart
 export const secondaryButtonSurface = css`
-  background-color: rgba(255, 255, 255, 0.045);
-  border-color: rgba(255, 255, 255, 0.11);
-  color: #e8e2df;
+  background-color: #c0c0c0;
+  border-color: transparent;
+  color: #000000;
 
   &:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: ${(props) => props.theme.baseText};
+    background-color: #c0c0c0;
+    color: #000000;
   }
 `;
 

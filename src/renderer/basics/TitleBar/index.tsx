@@ -57,7 +57,7 @@ const TitleRow = styled.div`
   height: 28px;
   margin: 2px;
   padding: 0 2px 0 3px;
-  background: linear-gradient(to right, #404040, #c0c0c0);
+  background: linear-gradient(to right, #404040, #808080);
 `;
 
 const TitleDiv = styled.div`

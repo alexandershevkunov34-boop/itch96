@@ -19,6 +19,8 @@ const LogoIndicatorDiv = styled.div`
   svg {
     display: block;
     overflow: hidden;
+    /* 95itch: white contour logo -> black on gray */
+    filter: invert(1);
 
     path {
       transition: stroke-dashoffset 2s ease-out;
