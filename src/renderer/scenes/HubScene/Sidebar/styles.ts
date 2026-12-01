@@ -12,10 +12,10 @@ export const SidebarSection = styled.div`
 
   a {
     text-decoration: none;
-    font-size: 19px;
-    padding: 5px 10px 5px 6px;
+    font-size: 16px;
+    padding: 3px 8px 3px 6px;
     margin-left: -6px;
-    min-width: 190px;
+    min-width: 170px;
     color: ${(props) => props.theme.secondaryText};
     &:hover {
       color: ${(props) => props.theme.secondaryTextHover};

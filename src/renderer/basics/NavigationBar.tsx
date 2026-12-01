@@ -42,7 +42,7 @@ const browserAddressStyle = css`
   height: 100%;
   line-height: ${controlHeight - 4}px;
   border-radius: 0;
-  font-size: 16px;
+  font-size: 14px;
   padding: 0;
   padding-left: 6px;
   padding-right: 6px;
@@ -67,15 +67,15 @@ const ToolButtonStyled = styled.button`
   justify-content: center;
   gap: 1px;
   flex-shrink: 0;
-  width: 72px;
-  height: 56px;
+  width: 60px;
+  height: 46px;
   padding: 2px;
   margin: 0;
   background: transparent;
   border: 0;
   color: #000000;
   font: inherit;
-  font-size: 15px;
+  font-size: 13px;
   cursor: default;
 
   &:hover:not(:disabled) {
@@ -103,7 +103,7 @@ const DropArrowStyled = styled.button`
   justify-content: center;
   flex-shrink: 0;
   width: 14px;
-  height: 56px;
+  height: 46px;
   margin: 0 4px 0 -4px;
   padding: 0;
   background: transparent;
@@ -157,7 +157,7 @@ const ToolButton = ({
     onClick={onClick}
     onContextMenu={onContextMenu}
   >
-    <Win95Icon name={icon} size={32} />
+    <Win95Icon name={icon} size={24} />
     <span>{T([label])}</span>
   </ToolButtonStyled>
 );

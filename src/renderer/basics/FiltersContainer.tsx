@@ -3,7 +3,7 @@ import React from "react";
 import NavigationBar from "renderer/basics/NavigationBar";
 import styled, { animations } from "renderer/styles";
 
-export const filtersContainerHeight = 64;
+export const filtersContainerHeight = 54;
 
 export const FiltersContainerDiv = styled.section`
   display: flex;

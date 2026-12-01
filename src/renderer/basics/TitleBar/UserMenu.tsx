@@ -12,12 +12,12 @@ const UserMenuButton = styled.button`
   flex-direction: row;
   align-items: center;
 
-  padding: 3px 10px 3px 6px;
+  padding: 1px 8px 1px 3px;
   margin-right: 4px;
-  min-width: 190px;
-  height: 40px;
+  min-width: 150px;
+  height: 26px;
   color: #000000;
-  font-size: 18px;
+  font-size: 15px;
 
   /* 95itch: big raised button, like in the concept */
   background: #c0c0c0;
@@ -43,9 +43,9 @@ const UserMenuButton = styled.button`
   }
 
   img {
-    height: 30px;
-    width: 30px;
-    margin-right: 10px;
+    height: 20px;
+    width: 20px;
+    margin-right: 8px;
     border-radius: 0;
     flex-shrink: 0;
   }
