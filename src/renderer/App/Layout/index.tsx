@@ -22,12 +22,12 @@ const LayoutContainer = styled.div`
   bottom: 0;
 
   &:not(.maximized) {
-    ${styles.windowBorder};
+    ${styles.win95Raised};
   }
 
   &,
   input {
-    font-family: LatoWeb, sans-serif;
+    ${styles.win95Font};
   }
 `;
 

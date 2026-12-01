@@ -9,6 +9,7 @@ import React from "react";
 import Filler from "renderer/basics/Filler";
 import Floater from "renderer/basics/Floater";
 import Icon from "renderer/basics/Icon";
+import Win95Icon, { win95IconForName } from "renderer/basics/icons/Win95Icon";
 import IconButton from "renderer/basics/IconButton";
 import { useAppDispatch, useAppSelector } from "renderer/hooks/redux";
 import Logo from "renderer/scenes/HubScene/Sidebar/Logo";
@@ -83,7 +84,12 @@ const SidebarLink = ({ url, icon, label, indicator }: SidebarLinkProps) => {
   return (
     <SidebarSection>
       <a href={url} className={classNames({ active })}>
-        <Icon icon={icon} /> {T(label)}
+        {win95IconForName[icon] ? (
+          <Win95Icon name={win95IconForName[icon]} />
+        ) : (
+          <Icon icon={icon} />
+        )}{" "}
+        {T(label)}
         {indicator ? (
           <span style={{ marginLeft: "auto" }}>{indicator}</span>
         ) : null}

@@ -2,17 +2,18 @@ import classNames from "classnames";
 import { actions } from "common/actions";
 import env from "renderer/env";
 import { Space } from "common/helpers/space";
-import { titleBarHeight } from "common/constants/windows";
 import { ExtendedWindow, TabInstance } from "common/types";
 import { ambientWind, ambientWindState } from "common/util/navigation";
 import React from "react";
 import NewVersionAvailable from "renderer/basics/TitleBar/NewVersionAvailable";
 import UserMenu from "renderer/basics/TitleBar/UserMenu";
+import MenuBar from "renderer/basics/TitleBar/MenuBar";
 import { useAppDispatch, useAppSelector } from "renderer/hooks/redux";
 import modals from "renderer/modals";
 import styled, * as styles from "renderer/styles";
 import { T } from "renderer/t";
 import { isSecretClick } from "common/helpers/secret-click";
+import titleIcon from "static/images/window/itch/icon-32.png";
 
 const DraggableDiv = styled.div`
   ${styles.singleLine};
@@ -41,33 +42,82 @@ const Filler = styled.div`
 `;
 
 /*
- * Window controls are native (macOS traffic lights / titleBarOverlay
- * elsewhere) and float above the page in window coordinates, so we inset
- * with the titlebar-area env vars. The env fallbacks make both insets
- * resolve to 0 where there's no overlay (macOS).
+ * 95itch: Win95-style title bar. Gray gradient from dark gray (left) to
+ * regular gray (right), followed by a menu bar row.
  */
-const TitleBarDiv = styled.div`
+const TitleBarWrapper = styled.div`
+  width: 100%;
+  flex-shrink: 0;
+  background: #c0c0c0;
+`;
+
+const TitleRow = styled.div`
   display: flex;
   align-items: center;
-  width: 100%;
-  background: ${(props) => props.theme.sidebarBackground};
-  padding-left: 10px;
-  height: ${titleBarHeight}px;
-
-  padding-right: calc(
-    100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw)
-  );
-
-  /* when no sidebar sits to our left, controls may also cover our left edge */
-  &.full-width {
-    padding-left: max(10px, env(titlebar-area-x, 0px));
-  }
+  height: 28px;
+  margin: 2px;
+  padding: 0 2px 0 3px;
+  background: linear-gradient(to right, #404040, #c0c0c0);
 `;
 
 const TitleDiv = styled.div`
   ${styles.singleLine};
 
-  font-size: ${(props) => props.theme.fontSizes.large};
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+`;
+
+const TitleIcon = styled.img`
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+`;
+
+const CaptionButtons = styled.div`
+  display: flex;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+`;
+
+const CaptionButton = styled.button`
+  ${styles.win95Raised};
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  color: #000000;
+  font-size: 12px;
+  line-height: 1;
+
+  &:active {
+    ${styles.win95Sunken};
+    background: #c0c0c0;
+  }
+  &:focus {
+    outline: none;
+  }
+
+  &.close {
+    margin-left: 2px;
+  }
+`;
+
+const MenuRow = styled.div`
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 2px;
+  border-bottom: 1px solid #808080;
+  box-shadow: 0 1px #ffffff;
+  margin-bottom: 2px;
 `;
 
 const emptyObj = {} as TabInstance;
@@ -112,27 +162,55 @@ const TitleBar = ({ tab }: Props) => {
     }
   };
 
+  const wind = ambientWind();
+  const control = (op: "minimize" | "toggleMaximize" | "close") => () =>
+    dispatch(actions.windowControl({ wind, op }));
+
   return (
-    <TitleBarDiv
-      className={classNames("title-bar", {
-        "full-width": secondary || !loggedIn,
-      })}
-    >
-      <DraggableDiv id="title-draggable" onClick={onClick}>
-        <DraggableDivInner>
-          {secondary ? <Filler /> : null}
-          <TitleDiv className="title-bar-text">{T(label)}</TitleDiv>
+    <TitleBarWrapper className="title-bar">
+      <TitleRow>
+        <DraggableDiv id="title-draggable" onClick={onClick}>
+          <DraggableDivInner>
+            {/* app icon: placeholder until the real 95itch icon lands */}
+            <TitleIcon src={titleIcon} alt="" />
+            <TitleDiv className="title-bar-text">{T(label)}</TitleDiv>
+            <Filler />
+          </DraggableDivInner>
+        </DraggableDiv>
+        <CaptionButtons>
+          <CaptionButton onClick={control("minimize")} title="Minimize">
+            <svg width="8" height="8" viewBox="0 0 8 8" shapeRendering="crispEdges">
+              <rect x="0" y="6" width="6" height="2" fill="#000" />
+            </svg>
+          </CaptionButton>
+          <CaptionButton onClick={control("toggleMaximize")} title="Maximize">
+            <svg width="9" height="9" viewBox="0 0 9 9" shapeRendering="crispEdges">
+              <path d="M0 0h9v9H0zM1 2h7v6H1z" fill="#000" fillRule="evenodd" />
+            </svg>
+          </CaptionButton>
+          <CaptionButton
+            className="close"
+            onClick={control("close")}
+            title="Close"
+          >
+            <svg width="8" height="7" viewBox="0 0 8 7" shapeRendering="crispEdges">
+              <path
+                d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z"
+                fill="#000"
+              />
+            </svg>
+          </CaptionButton>
+        </CaptionButtons>
+      </TitleRow>
+      {loggedIn && !secondary ? (
+        <MenuRow>
+          <MenuBar />
           <Filler />
-        </DraggableDivInner>
-      </DraggableDiv>
-      {secondary ? null : (
-        <>
-          {loggedIn ? <UserMenu /> : null}
+          <UserMenu />
           <NewVersionAvailable />
-        </>
-      )}
-      <Spacer />
-    </TitleBarDiv>
+        </MenuRow>
+      ) : null}
+    </TitleBarWrapper>
   );
 };
 

@@ -39,8 +39,8 @@ export const uiColors = {
   boxShadow: "#1b1919",
 };
 
-const breadBackground = `#141414`;
-const itemBackground = "#1e1e1e";
+const breadBackground = `#c0c0c0`;
+const itemBackground = "#d4d0c8";
 
 export const colors = {
   accent: baseColors.carnation,
@@ -62,32 +62,32 @@ export const colors = {
   meatBackground: breadBackground,
   itemBackground,
 
-  baseBackground: baseColors.codGray,
-  baseText: baseColors.ivory,
+  baseBackground: "#c0c0c0",
+  baseText: "#000000",
 
-  inputBackground: uiColors.background,
-  inputFocusedBackground: lighten(0.1, uiColors.background),
-  inputSelectedBackground: lighten(0.2, uiColors.background),
-  inputText: "#d4cece",
-  inputPlaceholder: baseColors.silverChalice,
+  inputBackground: "#ffffff",
+  inputFocusedBackground: "#ffffff",
+  inputSelectedBackground: "#000080",
+  inputText: "#000000",
+  inputPlaceholder: "#808080",
 
-  inputBorder: uiColors.border,
-  inputBorderFocused: uiColors.borderFocused,
+  inputBorder: "#808080",
+  inputBorderFocused: "#000000",
 
   inputTextShadow: uiColors.textShadow,
   inputBoxShadow: uiColors.boxShadow,
   inputBoxShadowFocused: "#1b1919",
 
   sidebarBackground: breadBackground,
-  sidebarBorder: lighten(0.03, breadBackground),
-  sidebarEntryFocusedBackground: lighten(0.05, breadBackground),
+  sidebarBorder: "#808080",
+  sidebarEntryFocusedBackground: "#d4d0c8",
 
-  dropdownBackground: lighten(0.15, baseColors.codGray),
+  dropdownBackground: "#c0c0c0",
 
-  secondaryText: lighten(0.1, baseColors.silverChalice),
-  secondaryTextHover: baseColors.ivory,
+  secondaryText: "#000000",
+  secondaryTextHover: "#000080",
 
-  ternaryText: baseColors.zambezi,
+  ternaryText: "#404040",
 
   breadBackground,
   breadBoxShadow: "#171717",
@@ -99,15 +99,15 @@ export const colors = {
   filterTagBackground: "#5f5c5c",
   filterTagText: "#e0dfdf",
 
-  tooltipBackground: baseColors.swissCoffee,
-  tooltipText: baseColors.codGray,
+  tooltipBackground: "#ffffe1",
+  tooltipText: "#000000",
 
   prefBorder: baseColors.zambezi,
 
   priceNormal: "#70f1c9",
   priceSale: "#ffd700",
 
-  windowBorder: baseColors.lightMineShaft,
+  windowBorder: "#808080",
 };
 
 export const fontSizes = {
@@ -450,4 +450,23 @@ export const resetButton = css`
   font: inherit;
   color: inherit;
   cursor: pointer;
+`;
+
+// 95itch: Win95 bevel mixins
+export const win95Raised = css`
+  background: #c0c0c0;
+  border: 0;
+  box-shadow: inset -1px -1px #000000, inset 1px 1px #ffffff,
+    inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+`;
+
+export const win95Sunken = css`
+  border: 0;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf, inset 2px 2px #000000;
+`;
+
+export const win95Font = css`
+  font-family: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, Arial,
+    sans-serif;
 `;

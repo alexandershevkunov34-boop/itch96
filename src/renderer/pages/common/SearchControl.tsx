@@ -13,6 +13,8 @@ interface Props {
   placeholder?: LocalizedString;
 }
 
+const SHOW_FILTER = false;
+
 const SearchControl = ({ placeholder }: Props) => {
   const tab = useTab();
   const dispatch = useAppDispatch();
@@ -73,6 +75,11 @@ const SearchControl = ({ placeholder }: Props) => {
       setValue(search);
     }
   }, [search]);
+
+  // 95itch: the "Filter..." box is hidden (flip to true to bring it back)
+  if (!SHOW_FILTER) {
+    return null;
+  }
 
   return (
     <FilterInput

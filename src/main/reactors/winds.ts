@@ -1,11 +1,6 @@
 import { getErrorStack } from "common/butlerd/errors";
 import { actions } from "common/actions";
-import { codGray } from "common/constants/colors";
-import {
-  normalizeURL,
-  opensInWindow,
-  titleBarHeight,
-} from "common/constants/windows";
+import { normalizeURL, opensInWindow } from "common/constants/windows";
 import env from "main/env";
 import { t } from "common/format/t";
 import { Space } from "common/helpers/space";
@@ -314,6 +309,29 @@ export default function (watcher: Watcher) {
     hideWindow();
   });
 
+  watcher.on(actions.windowControl, async (store, action) => {
+    const { wind, op } = action.payload;
+    const nw = getNativeWindow(store.getState(), wind);
+    if (!nw) {
+      return;
+    }
+    switch (op) {
+      case "minimize":
+        nw.minimize();
+        break;
+      case "toggleMaximize":
+        if (nw.isMaximized()) {
+          nw.unmaximize();
+        } else {
+          nw.maximize();
+        }
+        break;
+      case "close":
+        nw.close();
+        break;
+    }
+  });
+
   watcher.on(actions.commandBack, async (store, action) => {
     exitFullScreen();
   });
@@ -575,19 +593,10 @@ function commonBrowserWindowOpts(
   return {
     icon: getIconPath(),
     autoHideMenuBar: true,
-    backgroundColor: codGray,
-    titleBarStyle: "hidden",
-    // macOS keeps its native traffic lights; elsewhere the overlay draws
-    // native controls that follow the system's button layout and order.
-    ...(process.platform === "darwin"
-      ? {}
-      : {
-          titleBarOverlay: {
-            color: codGray,
-            symbolColor: "#dad2d2",
-            height: titleBarHeight,
-          },
-        }),
+    backgroundColor: "#c0c0c0",
+    // 95itch: fully custom Win95 title bar with its own min/max/close
+    // buttons (see renderer/basics/TitleBar), so no native frame/overlay.
+    frame: false,
     webPreferences: {
       webSecurity: true,
       nodeIntegration: false,

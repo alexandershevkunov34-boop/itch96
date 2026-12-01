@@ -332,6 +332,11 @@ export const actions = wireActions({
   hideWind: action<{
     wind: string;
   }>(),
+  /** 95itch: custom Win95-style window buttons */
+  windowControl: action<{
+    wind: string;
+    op: "minimize" | "toggleMaximize" | "close";
+  }>(),
 
   // navigation
   tabOpened: action<OpenTabPayload>(),

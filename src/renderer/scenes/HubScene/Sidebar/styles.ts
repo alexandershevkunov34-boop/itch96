@@ -21,6 +21,8 @@ export const SidebarSection = styled.div`
     &.active {
       color: ${(props) => props.theme.baseText};
       font-weight: 400;
+      outline: 1px dotted #000000;
+      outline-offset: 1px;
     }
 
     display: flex;

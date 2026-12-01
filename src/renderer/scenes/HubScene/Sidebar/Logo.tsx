@@ -22,6 +22,8 @@ const LogoButton = styled.button.withConfig({
   img {
     width: 110px;
     margin: 10px 0;
+    /* 95itch: the white logo needs to read on a gray background */
+    filter: invert(1);
   }
 `;
 

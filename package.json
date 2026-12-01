@@ -1,9 +1,9 @@
 {
   "name": "kitch",
-  "productName": "kitch",
-  "desktopName": "kitch",
+  "productName": "95itch",
+  "desktopName": "95itch",
   "version": "26.22.0",
-  "description": "itch.io desktop client",
+  "description": "95itch: itch.io desktop client in Windows 95 style",
   "keywords": [
     "itch.io",
     "games"
