@@ -1,3 +1,20 @@
+# 95itch
+
+A fork of the [itch.io desktop app](https://github.com/itchio/itch) in the style of Windows 95.
+
+What differs from stock itch:
+
+- Gray gradient title bar with Win95-style minimize/maximize/close buttons
+- Working menu bar: File, Edit, View, Go, Help
+- Pixel-style sidebar icons (original drawings in the Win95 spirit, not Microsoft assets)
+- Gray bevelled theme
+- The grid "Filter..." box is hidden (`SHOW_FILTER` in `src/renderer/pages/common/SearchControl.tsx`)
+- The itch.io store page itself is unchanged: its theme cannot be modified
+
+Status: work in progress, not yet built or tested. Below is the original itch README.
+
+---
+
 # itch
 
 ![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)
