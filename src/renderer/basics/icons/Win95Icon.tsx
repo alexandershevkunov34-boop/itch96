@@ -13,7 +13,11 @@ type Name =
   | "creations"
   | "upload"
   | "download"
-  | "preferences";
+  | "preferences"
+  | "back"
+  | "forward"
+  | "refresh"
+  | "stop";
 
 const K = "#000000";
 const W = "#ffffff";
@@ -28,6 +32,37 @@ const L = "#00ff00";
 const D = "#008000";
 
 const shapes: Record<Name, JSX.Element> = {
+  // green arrow pointing left
+  back: (
+    <>
+      <path d="M7 2v4h7v4H7v4L1 8z" fill={L} />
+      <path d="M7 2v4h7v4H7v4L1 8z" fill="none" stroke={K} strokeWidth="1" />
+      <path d="M6 5v1h7v1H6z" fill={W} opacity="0.7" />
+    </>
+  ),
+  // green arrow pointing right
+  forward: (
+    <>
+      <path d="M9 2v4H2v4h7v4l6-6z" fill={L} />
+      <path d="M9 2v4H2v4h7v4l6-6z" fill="none" stroke={K} strokeWidth="1" />
+      <path d="M3 7h7V6H3z" fill={W} opacity="0.7" />
+    </>
+  ),
+  // circular arrow
+  refresh: (
+    <>
+      <path d="M8 3a5 5 0 1 0 5 5h-2a3 3 0 1 1-3-3z" fill={D} />
+      <path d="M8 3a5 5 0 1 0 5 5h-2a3 3 0 1 1-3-3z" fill="none" stroke={K} strokeWidth="1" />
+      <path d="M8 1l5 3-5 3z" fill={L} stroke={K} strokeWidth="1" />
+    </>
+  ),
+  // red cross
+  stop: (
+    <>
+      <path d="M3 1l5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5-5-5z" fill={R} />
+      <path d="M3 1l5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5-5-5z" fill="none" stroke={K} strokeWidth="1" />
+    </>
+  ),
   // globe
   explore: (
     <>

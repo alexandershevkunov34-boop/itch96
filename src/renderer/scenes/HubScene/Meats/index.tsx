@@ -9,8 +9,6 @@ import {
 } from "common/util/navigation";
 import React from "react";
 import { useStore } from "react-redux";
-import { filtersContainerHeight } from "renderer/basics/FiltersContainer";
-import TitleBar from "renderer/basics/TitleBar";
 import { useAppDispatch, useAppSelector } from "renderer/hooks/redux";
 import modals from "renderer/modals";
 import styled from "renderer/styles";
@@ -31,7 +29,7 @@ const MeatContainer = styled.div`
 
 const MeatTab = styled.div`
   position: absolute;
-  top: ${filtersContainerHeight}px;
+  top: 0;
   right: 0;
   left: 0;
   bottom: 0;
@@ -100,7 +98,6 @@ const Meats = () => {
 
   return (
     <MeatContainer onClick={onClick}>
-      <TitleBar tab={currentId} />
       {openTabs.map((tab) => (
         <MeatTabItem key={tab} tab={tab} visible={tab === currentId} />
       ))}

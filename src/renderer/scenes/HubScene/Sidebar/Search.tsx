@@ -33,13 +33,11 @@ const SearchContainer = styled.div`
   padding: 0px 8px;
   margin: 16px 10px;
   font-size: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.3);
-
-  transition: border-color 0.4s;
-  &.open {
-    border-color: rgba(255, 255, 255, 0.4);
-  }
+  /* 95itch: sunken white text field */
+  border: 0;
+  background: #ffffff;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf, inset 2px 2px #000000;
 
   input[type="search"] {
     ${styles.searchInput} // mixin!

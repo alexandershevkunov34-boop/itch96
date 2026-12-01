@@ -3,7 +3,7 @@ import React from "react";
 import NavigationBar from "renderer/basics/NavigationBar";
 import styled, { animations } from "renderer/styles";
 
-export const filtersContainerHeight = 40;
+export const filtersContainerHeight = 54;
 
 export const FiltersContainerDiv = styled.section`
   display: flex;
@@ -14,7 +14,9 @@ export const FiltersContainerDiv = styled.section`
   width: 100%;
   overflow: hidden;
   background: ${(props) => props.theme.sidebarBackground};
-  box-shadow: 0 4px 8px -4px ${(props) => props.theme.sidebarBackground};
+  /* 95itch: toolbar with a thin groove under it */
+  border-bottom: 1px solid #808080;
+  box-shadow: 0 1px #ffffff;
   flex-shrink: 0;
   padding-left: 10px;
   padding-right: 10px;

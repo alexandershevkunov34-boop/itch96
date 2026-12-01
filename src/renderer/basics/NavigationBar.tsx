@@ -3,13 +3,13 @@ import { ambientTab, ambientWind } from "common/util/navigation";
 import { ITCH_URL_RE, isItchioOrigin } from "common/constants/urls";
 import { transformUrl } from "renderer/util/url";
 import React, { useEffect, useRef, useState } from "react";
-import IconButton from "renderer/basics/IconButton";
+import Win95Icon from "renderer/basics/icons/Win95Icon";
 import * as styles from "renderer/styles";
 import styled, { controlHeight, css } from "renderer/styles";
 import { useAppDispatch, useAppSelector } from "renderer/hooks/redux";
 import { useTab } from "renderer/hooks/useTab";
 import { useWatcher } from "renderer/hooks/useWatcher";
-import { _ } from "renderer/t";
+import { T } from "renderer/t";
 import {
   dispatchTabEvolve,
   dispatchTabReloaded,
@@ -40,24 +40,88 @@ const addressBorderWidth = 1;
 const browserAddressStyle = css`
   ${styles.singleLine};
   height: 100%;
-  line-height: ${controlHeight - addressBorderWidth * 2}px;
-  border-radius: 2px;
+  line-height: ${controlHeight - 4}px;
+  border-radius: 0;
   font-size: 14px;
-  text-shadow: 0 0 1px black;
   padding: 0;
-  padding-left: 8px;
-  padding-right: 12px;
+  padding-left: 6px;
+  padding-right: 6px;
   width: 100%;
-  color: #fdfdfd;
+  color: #000000;
 
-  border: ${addressBorderWidth}px solid transparent;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: none;
+  /* 95itch: sunken white address field */
+  border: 0;
+  background: #ffffff;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf, inset 2px 2px #000000;
 
   &:focus {
     outline: none;
   }
 `;
+
+const ToolButtonStyled = styled.button`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  flex-shrink: 0;
+  width: 60px;
+  height: 46px;
+  padding: 2px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: #000000;
+  font: inherit;
+  font-size: 13px;
+  cursor: default;
+
+  &:hover:not(:disabled) {
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #ffffff;
+  }
+  &:active:not(:disabled) {
+    box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080;
+  }
+  &:focus {
+    outline: none;
+  }
+  &:disabled {
+    color: #808080;
+    text-shadow: 1px 1px #ffffff;
+    svg {
+      opacity: 0.4;
+      filter: grayscale(1);
+    }
+  }
+`;
+
+interface ToolButtonProps {
+  icon: "back" | "forward" | "refresh" | "stop";
+  label: string;
+  disabled?: boolean;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  onContextMenu?: React.MouseEventHandler<HTMLButtonElement>;
+}
+
+const ToolButton = ({
+  icon,
+  label,
+  disabled,
+  onClick,
+  onContextMenu,
+}: ToolButtonProps) => (
+  <ToolButtonStyled
+    type="button"
+    disabled={disabled}
+    onClick={onClick}
+    onContextMenu={onContextMenu}
+  >
+    <Win95Icon name={icon} size={24} />
+    <span>{T([label])}</span>
+  </ToolButtonStyled>
+);
 
 const AddressWrapper = styled.div`
   height: ${controlHeight}px;
@@ -68,21 +132,18 @@ const AddressWrapper = styled.div`
 const AddressInput = styled.input`
   ${browserAddressStyle};
 
-  /* only rendered while editing, so the focused border is unconditional */
-  border-color: rgba(255, 255, 255, 0.4);
-  text-shadow: 0 0 1px transparent;
-  color: white;
+  color: #000000;
 `;
 
 const AddressDiv = styled.div`
   ${browserAddressStyle};
 
   .security-theater-bit {
-    color: rgb(138, 175, 115);
+    color: #006400;
   }
 
   .fluff-bit {
-    color: rgb(148, 184, 218);
+    color: #000080;
   }
 `;
 
@@ -185,15 +246,15 @@ const AddressBar = ({ loading }: AddressBarProps) => {
   return (
     <>
       {loading ? (
-        <IconButton
-          icon="cross"
-          hint={_("browser.stop")}
+        <ToolButton
+          icon="stop"
+          label="95itch.nav.stop"
           onClick={() => dispatchTabStop({ tab, dispatch })}
         />
       ) : (
-        <IconButton
-          icon="repeat"
-          hint={_("browser.reload")}
+        <ToolButton
+          icon="refresh"
+          label="95itch.nav.refresh"
           onClick={() => dispatchTabReloaded({ tab, dispatch })}
         />
       )}
@@ -248,16 +309,16 @@ const NavigationBar = ({ loading, showAddressBar }: Props) => {
 
   return (
     <NavigationBarDiv>
-      <IconButton
-        icon="arrow-left"
-        hint={_("browser.back")}
+      <ToolButton
+        icon="back"
+        label="95itch.nav.back"
         disabled={!canGoBack}
         onClick={() => dispatchTabGoBack({ tab, dispatch })}
         onContextMenu={showBackHistory}
       />
-      <IconButton
-        icon="arrow-right"
-        hint={_("browser.forward")}
+      <ToolButton
+        icon="forward"
+        label="95itch.nav.forward"
         disabled={!canGoForward}
         onClick={() => dispatchTabGoForward({ tab, dispatch })}
         onContextMenu={showForwardHistory}

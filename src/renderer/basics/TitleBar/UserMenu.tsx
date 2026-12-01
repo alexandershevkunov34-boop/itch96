@@ -13,13 +13,14 @@ const UserMenuButton = styled.button`
   flex-direction: row;
   align-items: center;
 
-  padding: 8px;
-  margin-right: 8px;
+  padding: 1px 6px;
+  margin-right: 4px;
+  color: #000000;
+  font-size: 14px;
 
-  transition: background 0.2s;
   &:hover {
-    background: rgba(0, 0, 0, 0.2);
-    cursor: pointer;
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #ffffff;
+    cursor: default;
   }
 
   animation: ${styles.animations.enterTop} 0.2s;
@@ -30,10 +31,10 @@ const UserMenuButton = styled.button`
   }
 
   img {
-    height: 24px;
-    width: 24px;
-    margin-right: 8px;
-    border-radius: 2px;
+    height: 18px;
+    width: 18px;
+    margin-right: 6px;
+    border-radius: 0;
     flex-shrink: 0;
   }
 
